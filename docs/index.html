@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Bruce dev · ESP32-D0WD</title>
-  <meta name="description" content="Bruce (dev branch) built for the ESP32-D0WD with NRF24 on VSPI. Flash it from your browser over Web Serial." />
+  <title>Bruce dev · ESP32-D0WD · NRF24</title>
+  <meta name="description" content="Bruce (dev branch) built for the ESP32-D0WD with its NRF24 stack on the VSPI bus. Flash it from your browser over Web Serial." />
 
   <!-- ESP Web Tools: in-browser serial flashing -->
   <script type="module" src="https://unpkg.com/esp-web-tools@10.4.0/dist/web/install-button.js?module"></script>
@@ -74,6 +74,7 @@
     th { font-weight: 600; color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; }
     tr:last-child td { border-bottom: none; }
     td.gpio { font-variant-numeric: tabular-nums; }
+    td.fn { font-weight: 500; white-space: nowrap; }
 
     code, pre {
       font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
@@ -100,7 +101,7 @@
 
     <header>
       <h1>Bruce</h1>
-      <p class="sub">The <code>dev</code> build, for the ESP32-D0WD — with NRF24 on the VSPI bus.</p>
+      <p class="sub">The <code>dev</code> build, unmodified, for the ESP32-D0WD — for its NRF24 stack on the VSPI bus.</p>
       <p class="meta">Bruce <code>dev</code> · merged image <code>0x0</code> · ESP32 classic, 4 MB · built 2026-12-08</p>
     </header>
 
@@ -119,14 +120,30 @@
     <section>
       <h2>Before you flash — the display</h2>
       <div class="note">
-        <p>Bruce renders its interface through <strong>TFT_eSPI</strong>, a colour-SPI-TFT library. The D0WD board here drives a <strong>128×64 I²C SSD1306 OLED</strong>, which TFT_eSPI cannot address.</p>
-        <p style="margin-bottom:0;">This firmware therefore <strong>compiles and boots, but shows nothing on the OLED</strong>. It is built to run Bruce's NRF24 stack and serial interface over USB. For a firmware that uses this OLED, flash <a href="#multitool" style="color:var(--accent);">ESP Multitool</a> instead.</p>
+        <p>Bruce renders its entire interface through <strong>TFT_eSPI</strong>, a colour-SPI-TFT library. The D0WD board here drives a <strong>128×64 I²C SSD1306 OLED</strong>, which TFT_eSPI cannot address — and Bruce has no SSD1306 path.</p>
+        <p style="margin-bottom:0;">This firmware therefore <strong>compiles and boots, but shows nothing on the OLED</strong>. It is built to run Bruce's NRF24 stack over USB serial. The NRF24 source is shipped <strong>unmodified</strong> — nothing is stripped or rewritten.</p>
       </div>
     </section>
 
     <section>
+      <h2>NRF24 functions</h2>
+      <p class="lead">Bruce's own NRF24 menu, exactly as the <code>dev</code> branch ships it. Driven over the serial interface.</p>
+      <table>
+        <caption>src/core/menu_items/NRF24 → src/modules/nrf24</caption>
+        <thead><tr><th>Menu entry</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td class="fn">Information</td><td>Reads the radio and reports its configuration over serial.</td></tr>
+          <tr><td class="fn">Spectrum</td><td>2.4 GHz spectrum analyzer across the NRF24 channels — passive receive.</td></tr>
+          <tr><td class="fn">MouseJack</td><td>Scans for vulnerable 2.4 GHz wireless keyboard/mouse dongles (research).</td></tr>
+          <tr><td class="fn">Config pins</td><td>Switches between the NRF24 pin presets at runtime.</td></tr>
+        </tbody>
+      </table>
+      <p class="hint" style="margin-top:14px;">Use only on radios and devices you own or are explicitly authorised to test.</p>
+    </section>
+
+    <section>
       <h2>NRF24L01 — VSPI</h2>
-      <p class="lead">The reason this build exists. Wire the module to these pins; power the adapter from V5.</p>
+      <p class="lead">Wire the module to these pins; power the adapter from V5.</p>
       <table>
         <caption>bruceConfigPins.NRF24_bus = {18, 19, 23, 5, 4} — {sck, miso, mosi, cs, ce}</caption>
         <thead><tr><th>NRF24</th><th>ESP32 GPIO</th></tr></thead>
@@ -176,24 +193,11 @@
       <p class="lead">Flash the merged image at offset <code>0x0</code> over USB.</p>
       <p class="dl">
         <a class="pill" href="./firmware/bruce-d0wd-merged.bin" download>Merged image (0x0)</a>
-        <a class="pill secondary" href="https://github.com/Real3rr0r303YT/bruce-d0wd/tree/main/firmware/bruce-parts" target="_blank" rel="noopener">Separate parts</a>
+        <a class="pill secondary" href="https://github.com/Real3rr0r303YT/bruce-d0wd/tree/main/docs/firmware/bruce-parts" target="_blank" rel="noopener">Separate parts</a>
         <a class="pill secondary" href="https://github.com/Real3rr0r303YT/bruce-d0wd" target="_blank" rel="noopener">Source &amp; board profile</a>
       </p>
       <p class="hint" style="margin-top:16px;">Manual flash with esptool:</p>
       <pre><code>esptool --chip esp32 --baud 921600 write_flash -z 0x0 bruce-d0wd-merged.bin</code></pre>
-    </section>
-
-    <section id="multitool">
-      <h2>Also here — ESP Multitool</h2>
-      <p class="lead">The firmware that actually uses this OLED: Wi-Fi onboarding by QR, web remote, IR, BLE scan, NRF24 scanner, on-device <code>.ino</code> scripts.</p>
-      <p class="dl">
-        <esp-web-install-button manifest="./manifest-multitool.json">
-          <button slot="activate" class="pill secondary">Install ESP Multitool</button>
-          <span slot="unsupported">Use Chrome or Edge on desktop.</span>
-          <span slot="not-allowed">Connecting was not allowed.</span>
-        </esp-web-install-button>
-        <a class="pill secondary" href="./firmware/esp-multitool-full.bin" download>Full image (0x0)</a>
-      </p>
     </section>
 
     <footer>
