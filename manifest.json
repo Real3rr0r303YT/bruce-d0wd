@@ -1,7 +1,6 @@
 {
-  "name": "Bruce-D0WD",
-  "version": "0.1.0",
-  "home_assistant_domain": "",
+  "name": "Bruce dev · ESP32-D0WD",
+  "version": "dev-2026-12-08",
   "funding_url": "https://buymeacoffee.com/3rr0r303YT",
   "new_install_prompt_erase": true,
   "builds": [
