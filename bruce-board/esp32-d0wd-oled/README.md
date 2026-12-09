@@ -10,14 +10,14 @@ python -m platformio run -e esp32-d0wd-oled
 
 Output: `Bruce-esp32-d0wd-oled.bin` (merged image, flash at `0x0`).
 
-## Display note (important)
+## Display
 
-Bruce's UI renders through **TFT_eSPI** (color SPI TFT). This board's real
-screen is a **128×64 I²C SSD1306 OLED**, which TFT_eSPI cannot drive. The `.ini`
-configures a *phantom* ST7789 only so the firmware compiles and boots — **the
-Bruce menu does not appear on the OLED.** NRF24 and the serial interface work;
-use them over USB. For a firmware that actually uses this OLED, see ESP Multitool
-in this repo.
+Bruce's full UI renders on the **128×64 I²C SSD1306 OLED** through Bruce's
+**LovyanGFX** backend (`Panel_SSD1306` / `Bus_I2C`, set in the `.ini`). The panel
+is monochrome, so colours map to on/off by luminance; `ROTATION=2` makes it read
+upright and `TFT_INVERTION=true` matches the panel's polarity (both verified on
+hardware). NRF24 and the serial interface also work over USB. NRF24 source is
+shipped unmodified.
 
 ## NRF24L01 wiring (VSPI)
 
@@ -44,6 +44,6 @@ in this repo.
 
 ## Other pins
 
-- OLED I²C (unused by Bruce UI): SDA 21, SCL 22, addr 0x3C
+- OLED I²C (Bruce UI): SDA 21, SCL 22, addr 0x3C
 - IR: TX 12 (strapping — keep LOW at boot), RX 13
-- Free: 2, 15, 16, 17, 25, 26, 27 (15/16/17/27 used as phantom-TFT CS/DC/RST/BL)
+- Free: 2, 15, 16, 17, 25, 26, 27

@@ -118,10 +118,10 @@
     </section>
 
     <section>
-      <h2>Before you flash — the display</h2>
+      <h2>The display</h2>
       <div class="note">
-        <p>Bruce renders its entire interface through <strong>TFT_eSPI</strong>, a colour-SPI-TFT library. The D0WD board here drives a <strong>128×64 I²C SSD1306 OLED</strong>, which TFT_eSPI cannot address — and Bruce has no SSD1306 path.</p>
-        <p style="margin-bottom:0;">This firmware therefore <strong>compiles and boots, but shows nothing on the OLED</strong>. It is built to run Bruce's NRF24 stack over USB serial. The NRF24 source is shipped <strong>unmodified</strong> — nothing is stripped or rewritten.</p>
+        <p>Bruce's full interface renders on the <strong>128×64 I²C SSD1306 OLED</strong>, driven through Bruce's <strong>LovyanGFX</strong> backend (<code>Panel_SSD1306</code> / <code>Bus_I2C</code>). The panel is monochrome, so colours map to on/off by luminance; the image is rotated to read upright and inverted to match the panel.</p>
+        <p style="margin-bottom:0;">Navigate with the three buttons: <strong>GPIO 32</strong> up, <strong>GPIO 33</strong> down, <strong>GPIO 14</strong> OK, and <strong>32 + 33 together</strong> for back. The NRF24 stack also runs over USB serial, and the NRF24 source is shipped <strong>unmodified</strong>.</p>
       </div>
     </section>
 
@@ -185,7 +185,7 @@
       <h2>Test it over serial</h2>
       <p class="lead">After flashing, open the serial monitor at 115200 baud to drive and watch the NRF24 stack.</p>
       <pre><code>python -m platformio device monitor -b 115200</code></pre>
-      <p class="hint">Bruce exposes a serial command interface; the NRF24 scanner and receiver run over it even with the OLED dark.</p>
+      <p class="hint">Bruce exposes a serial command interface; the NRF24 scanner and receiver run over it, in parallel with the on-screen menu.</p>
     </section>
 
     <section>

@@ -2,9 +2,9 @@
 //  boards/esp32-d0wd-oled/interface.cpp
 //
 //  ESP32-D0WD (classic, 4 MB) with an NRF24L01 on VSPI and 3 push buttons.
-//  Display is a 128x64 I2C SSD1306 OLED which Bruce's TFT_eSPI UI cannot render on;
-//  the .ini configures a phantom ST7789 so the firmware compiles and boots. The goal
-//  of this board is a clean build and a working NRF24 stack testable over Serial.
+//  Display is a 128x64 I2C SSD1306 OLED, driven via Bruce's LovyanGFX backend
+//  (Panel_SSD1306 / Bus_I2C, see the .ini). The real Bruce UI renders on it,
+//  monochrome. NRF24 runs on VSPI.
 //
 //  NRF24 (VSPI):  SCK=18  MISO=19  MOSI=23  CSN=5  CE=4  VCC=V5
 //  Buttons (GND): Up=32 (Prev)  Down=33 (Next)  OK=14 (Sel)  Up+Down=Esc
@@ -64,11 +64,9 @@ void _setup_gpio() {
         (gpio_num_t)18, (gpio_num_t)19, (gpio_num_t)23, (gpio_num_t)5, (gpio_num_t)4
     }; // sck,miso,mosi,cs(ss),ce
 
-    // Keep NRF24 and phantom-TFT chip-selects parked HIGH so the bus is quiet at boot.
+    // Keep the NRF24 chip-select (CSN=5) parked HIGH so the VSPI bus is quiet at boot.
     pinMode(5, OUTPUT);
     digitalWrite(5, HIGH);
-    pinMode(TFT_CS, OUTPUT);
-    digitalWrite(TFT_CS, HIGH);
 
     // 3 physical buttons
     hal_buttons_init(buttonsCfg(), 3);
@@ -80,11 +78,10 @@ void _setup_gpio() {
 ** _post_setup_gpio() -- display + storage are up.
 ***************************************************************************************/
 void _post_setup_gpio() {
-    hal_bright_attach(TFT_BL);
-    hal_bright_set(TFT_BL, 100);
+    // SSD1306 has no backlight pin; nothing to attach.
 }
 
-void _setBrightness(uint8_t brightval) { hal_bright_set(TFT_BL, brightval); }
+void _setBrightness(uint8_t brightval) { (void)brightval; }
 
 /***************************************************************************************
 ** InputHandler() -- no weak default; every board must provide one.

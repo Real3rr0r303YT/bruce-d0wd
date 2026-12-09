@@ -1,6 +1,6 @@
 {
   "name": "Bruce dev · ESP32-D0WD (NRF24)",
-  "version": "dev-2026-12-08",
+  "version": "dev-2026-12-09",
   "funding_url": "https://buymeacoffee.com/3rr0r303YT",
   "new_install_prompt_erase": true,
   "builds": [
