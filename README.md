@@ -100,3 +100,9 @@ and `platformio.ini`.
 ## License
 
 GNU General Public License v3.0 — see [LICENSE](LICENSE).
+
+## License
+
+Copyright (C) 2026 Real3rr0r303YT
+
+Licensed under the GNU General Public License v3.0 (GPLv3). See [LICENSE](LICENSE).
